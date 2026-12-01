@@ -508,7 +508,7 @@ const invertMoves = (moves) => {
 
 const remapMoves = (moves, faceMap) => moves.map((m) => faceMap[MOVE_FACE[m]] * 3 + (m % 3));
 
-export function solveMultiAxis(cube, { targetLen = 14, budgets = [40000, 300000] } = {}) {
+export function solveMultiAxis(cube, { maxLength = 22, targetLen = 14, budgets = [40000, 300000] } = {}) {
   initTables();
   if (cube.isSolved()) return [];
 
@@ -527,7 +527,7 @@ export function solveMultiAxis(cube, { targetLen = 14, budgets = [40000, 300000]
   ];
 
   let bestMoves = null;
-  let bestLen = 23;
+  let bestLen = maxLength + 1;
 
   for (const budget of budgets) {
     for (const v of views) {
